@@ -1,0 +1,14 @@
+name: Automated Server Health Check
+on:
+push:
+branches:[ "main" ]
+jobs:
+run-health-script:
+runs-on: ubuntu-latest
+steps:
+-name: Checkout repository code
+uses: actions/checkout@v4
+-name : Make script executable
+run: chmod +x health_check.sh
+-name: Run the Health Check Script
+run: ./health_check.sh
